@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://t25qyyrix15g"]
+
+[ext_resource type="Script" uid="uid://sjid2fbcg72i" path="res://Scenes/frog.gd" id="1_6ekd3"]
+[ext_resource type="Texture2D" uid="uid://v1ijkrs648le" path="res://Art/forg_idle.png" id="1_whe2r"]
+[ext_resource type="Texture2D" uid="uid://c6u10umbpcukg" path="res://Art/frog_corpse.png" id="3_c3muq"]
+[ext_resource type="AudioStream" uid="uid://dbr4bv6evu0eo" path="res://Sounds/frogCroak.mp3" id="4_xvrdk"]
+[ext_resource type="AudioStream" uid="uid://csxagxdmf8707" path="res://Sounds/boing-2.mp3" id="6_hdff1"]
+[ext_resource type="AudioStream" uid="uid://25ifwhehtf6q" path="res://Sounds/squish.mp3" id="6_kbuj8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ekd3"]
+atlas = ExtResource("1_whe2r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slgur"]
+atlas = ExtResource("1_whe2r")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_byod8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ekd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slgur")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_whe2r"]
+radius = 16.492422
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4ygq6"]
+radius = 20.0
+
+[node name="Frog" type="CharacterBody2D" unique_id=1172794435]
+script = ExtResource("1_6ekd3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1578212937]
+sprite_frames = SubResource("SpriteFrames_byod8")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.8152971
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2145528111]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_whe2r")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=14118898]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1800474359]
+position = Vector2(-2, 1)
+shape = SubResource("CircleShape2D_4ygq6")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=116014390]
+emitting = false
+amount = 1
+texture = ExtResource("3_c3muq")
+lifetime = 5.0
+one_shot = true
+initial_velocity_min = 300.0
+initial_velocity_max = 800.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1126653236]
+stream = ExtResource("4_xvrdk")
+volume_db = 5.0
+
+[node name="AudioStreamPlayer3" type="AudioStreamPlayer" parent="." unique_id=269871928]
+stream = ExtResource("6_hdff1")
+volume_db = 10.0
+
+[node name="AudioStreamPlayerDeath" type="AudioStreamPlayer" parent="." unique_id=1288185011]
+stream = ExtResource("6_kbuj8")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

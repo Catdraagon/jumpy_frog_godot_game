@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bitsst645x3ng"
+path="res://.godot/imported/Rad Buster.mp3-7911c794b98cfddbf5ad1aee23794960.mp3str"
+
+[deps]
+
+source_file="res://Music/Rad Buster.mp3"
+dest_files=["res://.godot/imported/Rad Buster.mp3-7911c794b98cfddbf5ad1aee23794960.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

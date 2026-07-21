@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cso76esqlxob5"]
+
+[ext_resource type="Texture2D" uid="uid://c8bx0q6ryrxlh" path="res://Art/pipe_down.png" id="1_hnit7"]
+[ext_resource type="Script" uid="uid://byudcmmd0cw5" path="res://Scenes/pipe.gd" id="1_p1buf"]
+[ext_resource type="Texture2D" uid="uid://ct6u6ff0lltg6" path="res://Art/pipe_up.png" id="2_p1buf"]
+[ext_resource type="Script" uid="uid://c581btbmo3ldw" path="res://Scenes/area_2d.gd" id="4_6yjks"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dl81w"]
+size = Vector2(49, 85)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5rgpn"]
+size = Vector2(49.961502, 83.00081)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1buf"]
+size = Vector2(5, 57)
+
+[node name="Area2D" type="Node2D" unique_id=2115824420]
+script = ExtResource("1_p1buf")
+
+[node name="PipeDown" type="Sprite2D" parent="." unique_id=242716294]
+position = Vector2(-2, -85)
+texture = ExtResource("1_hnit7")
+
+[node name="PipeUp" type="Sprite2D" parent="." unique_id=1286643221]
+position = Vector2(3, 46)
+texture = ExtResource("2_p1buf")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=713861598]
+script = ExtResource("4_6yjks")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2129016289]
+position = Vector2(-1.5, -86.5)
+shape = SubResource("RectangleShape2D_dl81w")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=362495477]
+position = Vector2(3.0192478, 48.500404)
+shape = SubResource("RectangleShape2D_5rgpn")
+
+[node name="PointSensor" type="Area2D" parent="." unique_id=1995216692]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PointSensor" unique_id=1585714627]
+position = Vector2(31.5, -18.5)
+shape = SubResource("RectangleShape2D_p1buf")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_entered" from="PointSensor" to="." method="_on_point_sensor_area_entered"]
